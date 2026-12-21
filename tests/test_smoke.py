@@ -3,3 +3,10 @@
 
 def test_string_upper():
     assert "sdet".upper() == "SDET"
+    
+def test_sample_payload(sample_payload):
+    assert sample_payload["name"] == "demo"
+    assert sample_payload["value"] == 1
+
+def test_project_root(project_root):
+    assert project_root.name == "Angie-Plus"
