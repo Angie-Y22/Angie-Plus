@@ -10,3 +10,17 @@ def test_sample_payload(sample_payload):
 
 def test_project_root(project_root):
     assert project_root.name == "Angie-Plus"
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("sdet", "SDET"),
+        ("api", "API"),
+        ("", ""),
+    ],
+)
+def test_text_upper(text, expected):
+    assert text.upper() == expected
