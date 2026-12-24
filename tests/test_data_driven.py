@@ -15,5 +15,6 @@ def load_cases():
     "text, expected",
     [(case["text"], case["expected"]) for case in load_cases()],
 )
+
 def test_text_upper(text, expected):
     assert text.upper() == expected
