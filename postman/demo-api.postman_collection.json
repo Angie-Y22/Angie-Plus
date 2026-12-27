@@ -1,0 +1,71 @@
+{
+  "info": {
+    "_postman_id": "8983fc84-fec8-4f5b-bfac-b201954d390f",
+    "name": "demo-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "19336694"
+  },
+  "item": [
+    {
+      "name": "GET user by id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET posts by userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"状态码应为 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"应返回 10 条帖子\", () => {",
+              "    pm.expect(pm.response.json()).to.have.lengthOf(10);",
+              "});",
+              "pm.test(\"帖子均属于用户 1\", () => {",
+              "    pm.response.json().forEach(item => {",
+              "        pm.expect(item.userId).to.eql(1);",
+              "    });",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId={{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "{{userId}}"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
