@@ -3,3 +3,6 @@
 .idea/
 .venv/
 *.pyc
+reports/
+allure-results/
+allure-report/

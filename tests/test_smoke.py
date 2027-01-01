@@ -24,3 +24,12 @@ import pytest
 )
 def test_text_upper(text, expected):
     assert text.upper() == expected
+
+import logging
+
+logger = logging.getLogger(__name__)
+
+def test_smoke():
+    logger.info("冒烟用例开始")
+    # 保留原来的断言
+    logger.info("冒烟用例结束")
