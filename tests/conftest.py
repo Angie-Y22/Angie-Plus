@@ -9,3 +9,16 @@ def project_root():
 def sample_payload():
     return {"name": "demo", "value": 1}
 
+import logging
+
+logger = logging.getLogger(__name__)
+
+@pytest.fixture
+def user_store():
+    users = [{"id": 1, "name": "demo"}]
+    logger.info("准备测试数据")
+
+    yield users
+
+    logger.info("清理测试数据")
+    users.clear()

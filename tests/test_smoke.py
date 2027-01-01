@@ -1,4 +1,5 @@
-﻿def test_addition():
+﻿
+def test_addition():
     assert 1 + 1 == 2
 
 def test_string_upper():
@@ -29,6 +30,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+@pytest.mark.smoke
 def test_smoke():
     logger.info("冒烟用例开始")
     # 保留原来的断言
